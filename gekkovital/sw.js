@@ -1,0 +1,6 @@
+const VERSION='ec4399e3460a',ARCHIVOS=["./","manifest.webmanifest","icono.svg","icono-192.png","assets/demo-BWWVIvT_.js","assets/figtree-extra-wght-normal-C_w914Rl.woff2","assets/figtree-latin-wght-normal-BotCrtXF.woff2","assets/gabarito-extra-wght-normal-CnmPR7Oh.woff2","assets/gabarito-latin-wght-normal-CvFBG7FT.woff2","assets/index-EQwwt7di.js","assets/index-WIJljCs5.css","assets/libreria-CBQHsXfS.js","assets/pdf-Dtn7RWci.js","assets/pdf.worker.min-B5Yc7dP4.mjs","assets/pdf.worker.min-KjUCs6t_.js"],CAJA=`gekkovital-${VERSION}`;
+self.addEventListener('install',(e)=>e.waitUntil(caches.open(CAJA).then((c)=>c.addAll(ARCHIVOS)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',(e)=>e.waitUntil(caches.keys().then((ks)=>Promise.all(ks.filter((k)=>k.startsWith('gekkovital-')&&k!==CAJA).map((k)=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',(e)=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.includes('/api/'))return;
+ if(e.request.mode==='navigate'){e.respondWith(fetch(e.request,{cache:'no-cache'}).catch(()=>caches.open(CAJA).then((c)=>c.match('./'))));return;}
+ e.respondWith(caches.open(CAJA).then((c)=>c.match(e.request,{ignoreVary:true})).then((r)=>r??fetch(e.request)));});
